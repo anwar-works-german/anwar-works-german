@@ -153,3 +153,7 @@ html body #plrail i.c{background:#2fa56e!important;box-shadow:0 0 0 3px rgba(47,
 @keyframes plspin{to{transform:rotate(360deg)}}
 /* keep the loading state in view: lesson-head reserves space, so center it fixed until first render */
 .pl-loading{position:fixed;left:0;right:0;top:34vh;z-index:60;margin:0 auto;max-width:320px}
+/* tap targets >= 44px (tester finding) */
+.pl-btn2{min-height:44px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%}
+.pl-listen,.pl-tap,.pdf-link,details.appendix>summary,.pl-nav a,.pl-nav button,#lhead button,#lhead .btn,.lesson-head .btn,.btn{min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center}
+.pl-btn2,.pl-listen{padding-top:8px;padding-bottom:8px}
