@@ -11,7 +11,7 @@ function srRight(id){ const s=S(), r=s.sr[id]; if(!r) return; if(r.st===0){ s.sr
 function shuf(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 function prep(b){ const ms=Array.isArray(b.a); const ix=shuf(b.o.map((_,i)=>i)); if(b.o.length===2||b.type==='tf') ix.sort((x,y)=>x-y); return {b, ix, ms, a:ms?b.a.map(x=>ix.indexOf(x)).sort((x,y)=>x-y):ix.indexOf(b.a)}; }
 function el(h){ if(!root) return; root.innerHTML=h; window.scrollTo(0,0); }
-const NAMES={tefl:'TEFL',tefl2:'TEFL',poetry:'الشعر',intensive:'المنهج النقدي',analysis:'تحليل القصائد',grammar:'القواعد',all:'كل الأسئلة',myth:'الأساطير',history:'تاريخ الشعر',comp:'الأدب المقارن',lt:'نظرية الأدب',essay:'كتابة المقالة',abbr:'الاختصارات الأكاديمية',skills:'مهارات اللغة (Language Skills)'};
+const NAMES={german:'الألماني للشغل',all:'كل الأسئلة'};
 let sfxOn=function(k){ };
 function tone(f,t,d){ try{ const c=new (window.AudioContext||window.webkitAudioContext)(), o=c.createOscillator(), g=c.createGain(); o.type='triangle'; o.frequency.value=f; g.gain.value=.12; o.connect(g); g.connect(c.destination); o.start(c.currentTime+t); o.stop(c.currentTime+t+d); }catch(e){} }
 const snd={right(){ if(window.CHIP) CHIP.right(); }, wrong(){ if(window.CHIP) CHIP.wrong(); }};
@@ -67,7 +67,7 @@ function examHome(){ const s=S(); const sets=SITE.sets;
   let h='<div class="lesson-head"><div class="emoji"><span class="em">📝</span></div><h1>الامتحانات<span class="h1-en" dir="ltr">Exams</span></h1><p style="color:var(--ink-soft)">تدريب بتصحيح فوري وشرح لكل إجابة، أو امتحان تجريبي بوقت. نتيجتك بتتحفظ.</p></div>';
   sets.forEach(k=>{ const n=pool(k).length, r=s.exams[k]; const en=Math.min(20,n);
     h+='<div class="plan-card" style="margin-bottom:14px"><h2 style="margin:0 0 6px">'+NAMES[k]+'</h2><p style="color:#666;margin:0 0 12px">'+n+' سؤال'+(r?' · آخر نتيجة '+r.last+'% · أفضل '+r.best+'%':'')+'</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="pl-next" style="flex:1;min-width:140px" data-m="p" data-k="'+k+'">تدريب</button><button class="pl-next" style="flex:1;min-width:140px;background:#1d3b81;box-shadow:0 6px 0 #233561" data-m="e" data-k="'+k+'">امتحان تجريبي · '+en+' سؤال · '+Math.round(en*45/60)+' دقيقة</button></div></div>'; });
-  h+='<div class="plan-card" style="margin-bottom:14px;opacity:.7"><h2 style="margin:0 0 6px">الأساطير وتاريخ الشعر</h2><p style="color:#666;margin:0">أسئلتهم المستقلة بتتضاف قريباً.</p></div><p style="text-align:center"><a href="review.html" style="font-weight:900;color:#1b2c52">📚 المراجعة المتباعدة</a></p>';
+  h+='<div class="plan-card" style="margin-bottom:14px;opacity:.7"><h2 style="margin:0 0 6px">امتحانات الدروس</h2><p style="color:#666;margin:0">بتتضاف مع المحتوى بعد اعتماده.</p></div><p style="text-align:center"><a href="review.html" style="font-weight:900;color:#1b2c52">📚 المراجعة المتباعدة</a></p>';
   if(EXAMS.length) h='<a class="pl-next" href="exams.html" style="display:block;text-align:center;text-decoration:none;margin-bottom:16px;background:#88a8f3;box-shadow:0 6px 0 #213c7d">🧪 امتحانات الدروس والوحدات والكورسات</a>'+h;
   el(h); root.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{ const k=b.dataset.k; if(b.dataset.m==='p') session(practiceList(k),'practice',r=>end(r,k)); else exam(k,pool(k)); }); }
 function end(r,k){ el('<div class="plan-card" style="text-align:center"><div style="font-size:56px">🎯</div><h2>خلصت التدريب: '+r.right+' من '+r.total+'</h2><p style="color:#666">الأسئلة اللي غلطت فيها بتتحط في «المراجعة» فوراً، وتقدر تراجعها دلوقتي.</p></div><a class="pl-next" href="exam.html" style="text-align:center;text-decoration:none">رجوع</a>'); }
@@ -105,7 +105,7 @@ function fixedExam(e){ const n=e.items.length, secs=(e.minutes||Math.ceil(n*0.75
 // ---- spaced review
 
 // ---- exam on what the student studied (local progress only)
-const CN={poetry:'الشعر',myth:'الأساطير',history:'تاريخ الأدب',analysis:'تحليل القصائد',intensive:'النقد',grammar:'القواعد',psy:'علم النفس',verb:'الأفعال',phrasal:'Phrasal verbs',collocations:'Collocations',comp:'الأدب المقارن',lt:'نظرية الأدب',essay:'كتابة المقالة',abbr:'الاختصارات الأكاديمية',skills:'مهارات اللغة (Language Skills)'};
+const CN={german:'الألماني للشغل'};
 function studiedMap(){ const s=S(), m={}; const sx=s.sx||{};
   Object.keys(s.done||{}).forEach(l=>m[l]=1e9);
   Object.keys(s.steps||{}).forEach(l=>{ if((s.steps[l]||0)>0) m[l]=Math.max(m[l]||0,s.steps[l]); });

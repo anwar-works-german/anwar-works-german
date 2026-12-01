@@ -1,6 +1,6 @@
 /* ==== ui-v10.css ==== */
 /* ============================================================
-   آداب الإنجليزية — ui-v10 (2026-11-29)  ·  polish pass
+   انور يعمل بالألماني — ui-v10 (2026-11-29)  ·  polish pass
    Loads after ui-v9. Same rules as v9 (flat, calm, subtle motion)
    plus: flat stroke icons in place of the phone's 3D emoji,
    a quieter 180ms entrance, tighter mobile card rows,
@@ -285,7 +285,7 @@ body .lvstrip .wrap a.lvb{min-width:0!important;min-height:0!important;width:aut
 
 /* ==== ui-v11.css ==== */
 /* ============================================================
-   آداب الإنجليزية — ui-v11 (2026-11-29)
+   انور يعمل بالألماني — ui-v11 (2026-11-29)
    Brings back the purple header and the game feel, without a splash.
    Sits on top of ui-v10: same flat icons, same quiet motion.
    ============================================================ */
@@ -818,7 +818,7 @@ html body.v5-quiz footer,html body.v5-quiz .foot{padding-bottom:96px}
 
 /* ==== ui-v4.css ==== */
 /* ============================================================
-   آداب الإنجليزية — UI v4 design pass   (2026-11-29)
+   انور يعمل بالألماني — UI v4 design pass   (2026-11-29)
    Loaded LAST (ui-v4.js injects it after header.css) so it wins.
    Scope: shared chrome + home + track + lesson + exams/quiz.
    Nothing here changes copy, order of sections, or any link.
@@ -1216,7 +1216,7 @@ mark{background:#eaeffb!important;color:var(--v4-indigo-d)!important}
 
 /* ==== ui-v5.css ==== */
 /* ============================================================
-   آداب الإنجليزية — UI v5  (2026-11-29)  ·  loaded after ui-v4
+   انور يعمل بالألماني — UI v5  (2026-11-29)  ·  loaded after ui-v4
    Second pass: quiz/exam flow, tap targets, bilingual options,
    extras + exam-list grids, small type/radius strays.
    Header stays exactly as it is now (big) — nothing here touches it.
@@ -1397,7 +1397,7 @@ h1 .h1-en{display:block;font-family:'Nunito',system-ui,sans-serif;font-size:.62e
 
 /* ==== ui-v6.css ==== */
 /* ============================================================
-   آداب الإنجليزية — UI v6  ·  welcome splash redesign (2026-11-29)
+   انور يعمل بالألماني — UI v6  ·  welcome splash redesign (2026-11-29)
    The splash should look like the site it opens: lavender/indigo,
    Playfair italic for the English lines, Thmanyah Sans for the Arabic,
    and the book+feather mark on its own, no square tile behind it.
@@ -1501,7 +1501,7 @@ h1 .h1-en{display:block;font-family:'Nunito',system-ui,sans-serif;font-size:.62e
 
 /* ==== ui-v7.css ==== */
 /* ============================================================
-   آداب الإنجليزية — UI v7  ·  resource rows (2026-11-29)
+   انور يعمل بالألماني — UI v7  ·  resource rows (2026-11-29)
    One row = title + [معاينة] + [⬇ download icon button].
    The row itself no longer downloads; only the purple icon button does.
    Loaded last (after ui-v4 / ui-v5 / ui-v6). Nothing else changes.
@@ -1632,7 +1632,7 @@ h1 .h1-en{display:block;font-family:'Nunito',system-ui,sans-serif;font-size:.62e
 
 /* ==== ui-v9.css ==== */
 /* ============================================================
-   آداب الإنجليزية — UI v9  ·  refined motion (2026-11-29)
+   انور يعمل بالألماني — UI v9  ·  refined motion (2026-11-29)
    v8 removed all motion; this is the tuned version:
    short soft fades, gentle slides, calm press feedback, flat depth.
    Nothing loops, nothing tilts in 3D, everything on transform/opacity.

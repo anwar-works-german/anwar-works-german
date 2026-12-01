@@ -1,5 +1,5 @@
 /* ============================================================
-   آداب الإنجليزية — UI v4 behaviour layer  (2026-11-29)
+   انور يعمل بالألماني — UI v4 behaviour layer  (2026-11-29)
    One entry point: loads ui-v4.css last, then does 4 small,
    reversible DOM fixes. Every block is wrapped in try/catch, so a
    failure in one never blocks the others or the page.

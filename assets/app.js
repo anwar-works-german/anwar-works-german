@@ -422,7 +422,7 @@ setInterval(function(){try{if(document.visibilityState==='hidden')return;if(busy
   var l=document.createElement('link'); l.rel='stylesheet'; var sc=[...document.scripts].find(function(x){return /assets\/app\.js/.test(x.src)}); l.href=(sc?sc.src.replace(/app\.js.*$/,''):'assets/')+'header.css?v=hl6'; document.head.appendChild(l); }catch(e){} })();
 /*ui-v4*/
 /* ============================================================
-   آداب الإنجليزية — UI v4 behaviour layer  (2026-11-29)
+   انور يعمل بالألماني — UI v4 behaviour layer  (2026-11-29)
    One entry point: loads ui-v4.css last, then does 4 small,
    reversible DOM fixes. Every block is wrapped in try/catch, so a
    failure in one never blocks the others or the page.
@@ -565,7 +565,7 @@ setInterval(function(){try{if(document.visibilityState==='hidden')return;if(busy
 
 /*ui-v5*/
 /* ============================================================
-   آداب الإنجليزية — UI v5 behaviour layer (2026-11-29)
+   انور يعمل بالألماني — UI v5 behaviour layer (2026-11-29)
    Adds ui-v5.css after ui-v4.css and flags the quiz view.
    Load with ONE line after ui-v4.js:
      <script src="assets/ui-v5.js" defer></script>
@@ -614,7 +614,7 @@ setInterval(function(){try{if(document.visibilityState==='hidden')return;if(busy
 
 /*ui-v6*/
 /* ============================================================
-   آداب الإنجليزية — UI v6 behaviour (2026-11-29)
+   انور يعمل بالألماني — UI v6 behaviour (2026-11-29)
    1. loads ui-v6.css last
    2. checks splash-mark.png exists (falls back to the old tile)
    3. keeps the splash short: closes itself after 9s unless tapped
@@ -687,7 +687,7 @@ setInterval(function(){try{if(document.visibilityState==='hidden')return;if(busy
 
 /*ui-v7*/
 /* ============================================================
-   آداب الإنجليزية — UI v7 behaviour (2026-11-29)
+   انور يعمل بالألماني — UI v7 behaviour (2026-11-29)
    1. loads ui-v7.css last
    2. rebuilds every resource row as:  title · [معاينة] · [⬇ download]
       — the row itself no longer downloads, the purple icon button does
@@ -874,7 +874,7 @@ setInterval(function(){try{if(document.visibilityState==='hidden')return;if(busy
 
 /*ui-v9*/
 /* ============================================================
-   آداب الإنجليزية — UI v9 behaviour (2026-11-29)
+   انور يعمل بالألماني — UI v9 behaviour (2026-11-29)
    1. loads ui-v9.css last (v8 is superseded)
    2. runs the entrance: fade + 8px rise, staggered 40ms, capped at 180ms
    3. flattens any leftover shelf shadow the older sheets force with ids
@@ -1001,7 +1001,7 @@ setInterval(function(){try{if(document.visibilityState==='hidden')return;if(busy
 
 /*ui-v10*/
 /* ============================================================
-   آداب الإنجليزية — ui-v10 behaviour (2026-11-29)  ·  polish pass
+   انور يعمل بالألماني — ui-v10 behaviour (2026-11-29)  ·  polish pass
    1. loads ui-v10.css after everything else
    2. swaps the phone's 3D emoji for flat stroke icons (Lucide, ISC)
    3. runs a quieter entrance: fade + 6px rise, 180ms, 30ms stagger
@@ -1234,7 +1234,7 @@ setInterval(function(){try{if(document.visibilityState==='hidden')return;if(busy
 
 /*ui-v11*/
 /* ============================================================
-   آداب الإنجليزية — ui-v11 behaviour (2026-11-29)
+   انور يعمل بالألماني — ui-v11 behaviour (2026-11-29)
    1. loads ui-v11.css after ui-v10.css
    2. marks the daily-goal card so the band and the card read as one system
    3. keeps the header pills live when app.js rewrites them
