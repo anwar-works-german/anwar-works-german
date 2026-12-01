@@ -144,3 +144,5 @@ html body #plrail i,html body #plrail i.c{flex:0 0 10px!important;width:10px!imp
 html body #plrail i{background:#dbe9f3!important;box-shadow:none!important}
 html body #plrail i.d,html body #plrail i.d:nth-of-type(n){background:#4fc3a1!important}
 html body #plrail i.c{background:#2fa56e!important;box-shadow:0 0 0 3px rgba(47,165,110,.28)!important}
+
+.pl-arplay{display:block;width:100%;margin:10px 0;border:2px solid #1d3b81;background:#ecf0fb;border-radius:14px;padding:12px;font-weight:800;color:#1b2c52;cursor:pointer;font-size:17px;font-family:inherit}

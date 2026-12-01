@@ -254,7 +254,7 @@ function render0(){
   let h='<div class="pl-top"><div class="pl-bar"><i style="width:'+pct+'%"></i></div><div class="pl-count" dir="ltr">'+(idx-_pr[0]+1)+' / '+(_pr[1]-_pr[0])+'</div><button class="pl-mute" id="plmute" aria-label="الصوت">'+(soundOn()?'🔊':'🔇')+'</button></div>';
   h+='<div class="pl-card'+(back?' back':'')+(s.t==='section'?' pl-section':'')+(s.t==='end'?' pl-end':'')+'" id="plc">';
   const nxt='<div class="pl-nav">'+(idx>0&&s.t!=='end'?'<button class="pl-back" aria-label="رجوع">→</button>':'')+'<button class="pl-next" id="plnext">التالي</button></div>';
-  if(s.t==='learn'){ h+=audioBox(s.a)+'<div class="pl-text">'+s.h+'</div>'+nxt; }
+  if(s.t==='learn'){ h+=audioBox(s.a)+((s.aa&&hasClip(s.aa))?'<button class="pl-arplay" type="button">🎧 اسمع الشرح بالعربي</button>':'')+'<div class="pl-text">'+s.h+'</div>'+nxt; }
   else if(s.t==='section'){ const _t=s.h.replace(/^(<span class="em">.*?<\/span>\s*)+/,''), _r=/تذكّر واكتب/.test(s.h), _p=_t.replace(/<[^>]+>/g,'').trim(), _q=/^(الكويز|اختبر نفسك|Quiz)/i.test(_p);
     h+='<div class="big">'+(((document.querySelector('.lesson-head .emoji .em')||{}).textContent||'').trim()||'📄')+'</div><div class="pl-sec-kick">'+(_r?'تمرين قصير':(_q?'اختبار سريع':'بداية جزء جديد'))+'</div><h2>'+_t+'</h2><p class="pl-sec-sub">'+(_r?'اقفل الصفحة وفكّر: إيه أهم فكرة في الجزء اللي فات؟ اكتبها في دماغك في سطر واحد، وبعدها شوف الإجابة.':(_q?'كام سؤال سريع يتأكدوا إنك فهمت. خد وقتك.':'الجزء ده بيشرح «'+_p+'» على كروت قصيرة. امشي كارت كارت، وفي الآخر سؤال بيتأكد إنك فهمت.'))+'</p>'+nxt.replace('>التالي<','>'+(_r?'شوف الإجابة':(_q?'يلا نختبر':'يلا نبدأ'))+'<'); }
   else if(s.t==='mc'||s.t==='tf'){
@@ -275,7 +275,7 @@ function render0(){
   }
   h+='</div>';
   root.innerHTML=h; back=false;
-  const card=document.getElementById('plc'); try{ setupTabs(card); }catch(e){} wireAudio(card,s.a);
+  const card=document.getElementById('plc'); try{ setupTabs(card); }catch(e){} wireAudio(card,s.a); try{ const ab=card.querySelector('.pl-arplay'); if(ab) ab.onclick=()=>{ unlocked=true; ac(); if(!A.paused&&!A.ended&&A._id===s.aa){ A.pause(); ab.textContent='🎧 اسمع الشرح بالعربي'; } else { playClip(s.aa,card); ab.textContent='⏸ وقّف الشرح'; A.addEventListener('ended',()=>{ ab.textContent='🎧 اسمع الشرح بالعربي'; },{once:true}); } }; }catch(e){}
   document.getElementById('plmute').onclick=()=>{ const q=st(); q.mute=soundOn(); save(q); if(q.mute) stopAudio(); else { ac(); sfx('click'); } document.getElementById('plmute').textContent=soundOn()?'🔊':'🔇'; };
   if(s.t==='section'&&!back&&idx>0) sfx('power');
   if(s.t==='learn'&&unlocked) playClip(s.a,card);
