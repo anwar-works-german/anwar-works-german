@@ -1849,3 +1849,7 @@ html body a.pdf-link.vw.pv,html body a.pdf-link.pv.vw{height:auto!important;min-
 html body #qz a:not(.pl-next):not(.btn){display:inline-flex;align-items:center;min-height:44px}
 #player{width:100%;min-width:0}
 #player .pl-card{max-width:100%;box-sizing:border-box}
+
+/* a11y pass (Dec 2) */
+a.vw,.vw.pv{min-height:44px!important;display:inline-flex!important;align-items:center!important}
+.res-row.res-row .pv,html body a.vw.pv,html body a.vw{min-height:44px!important;display:inline-flex!important;align-items:center!important}
