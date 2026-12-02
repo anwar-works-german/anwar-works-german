@@ -290,7 +290,7 @@ function render0(){
   if(s.t==='mc'||s.t==='tf'){
     let tries=0, done=false; const PP=permOf(s), dA=PP?PP.indexOf(s.ans):s.ans, oi=k=>PP?PP[k]:k;
     card.querySelectorAll('.pl-opt').forEach(b=>b.onclick=()=>{
-      if(done) return; const k=+b.dataset.k;
+      if(done||b.disabled||b.classList.contains('wrong')||!document.getElementById('plfb')||!card.isConnected) return; const k=+b.dataset.k;
       const ok=s.t==='tf'? ((k===0)===s.ans) : (k===dA);
       const fb=document.getElementById('plfb');
       unlocked=true; ac(); if(ok){ done=true; b.classList.add('right'); const q=st(); q.combo=(q.combo||0)+1; save(q); if(q.combo>=3&&tries===0) sfx('combo',q.combo); else sfx('right');
