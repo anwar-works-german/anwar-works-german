@@ -157,3 +157,8 @@ html body #plrail i.c{background:#2fa56e!important;box-shadow:0 0 0 3px rgba(47,
 .pl-btn2{min-height:44px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%}
 .pl-listen,.pl-tap,.pdf-link,details.appendix>summary,.pl-nav a,.pl-nav button,#lhead button,#lhead .btn,.lesson-head .btn,.btn{min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center}
 .pl-btn2,.pl-listen{padding-top:8px;padding-bottom:8px}
+
+/* hp: play-all button 44px, exam text floor */
+html body #lhlisten,html body button#lhlisten{min-height:44px!important;height:auto!important;padding:10px 14px!important;line-height:1.4!important;box-sizing:border-box!important}
+html body #qz .plan-card p,html body #qz .plan-card button.pl-next{font-size:14px!important}
+html body .xp-val,html body .tgt,html body .lvn,html body .lvx,html body a.lvb,html body .h1-en,html body .pill{font-size:13px!important}
