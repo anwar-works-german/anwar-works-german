@@ -306,7 +306,7 @@ function render0(){
   }
   if(s.t==='recall'){
     const rw=document.getElementById('plrw'),rk=LID+':r'+idx; { const q0=st(); q0.answers=q0.answers||{}; if(q0.answers[rk]) rw.value=q0.answers[rk]; }
-    document.getElementById('plshow').onclick=()=>{ unlocked=true; ac(); sfx('click'); const qq=st(); qq.answers=qq.answers||{}; if(rw.value.trim()){ qq.answers[rk]=rw.value; save(qq); } rw.readOnly=true;
+    document.getElementById('plshow').onclick=()=>{ if(!rw.value.trim()){ const fb0=document.getElementById('plfb'); if(fb0) fb0.innerHTML='<div class="pl-fb info" role="alert" style="font-weight:700">اكتب إجابتك الأول (حتى لو مش متأكد)، وبعدين اعرض الإجابة النموذجية.</div>'; try{rw.focus()}catch(e){} return; } unlocked=true; ac(); sfx('click'); const qq=st(); qq.answers=qq.answers||{}; if(rw.value.trim()){ qq.answers[rk]=rw.value; save(qq); } rw.readOnly=true;
       document.getElementById('plshow').remove();
       document.getElementById('plfb').innerHTML='<div class="pl-fb info"><div style="font-size:17px;font-weight:600">الإجابة:</div>'+s.a+'<button class="pl-next" id="plknew">كتبتها وعرفتها ✅</button><button class="pl-btn2" id="plreview" style="margin-top:8px">ماكتبتهاش، هراجعها 🔁</button></div>';
       document.getElementById('plknew').onclick=()=>{ sfx('right'); once(LID+':'+idx,5); go(1); };

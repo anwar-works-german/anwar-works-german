@@ -236,7 +236,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 var base='';try{var sc=[].slice.call(document.scripts).filter(function(x){return /assets\/app\.js/.test(x.src)})[0];base=sc.src.replace(/app\.js.*$/,'')}catch(e){}
 var p=location.pathname;
 function credit(){var f=document.querySelector('.footer');if(!f||f.querySelector('.bsm-credit'))return;var c=document.createElement('div');c.className='bsm-credit';c.setAttribute('style','margin-top:6px;font-size:.8rem;opacity:.75');c.textContent='\u0628\u0633\u0645\u0644\u0629 \u0628\u0635\u0648\u062A \u0645\u0634\u0627\u0631\u064A \u0627\u0644\u0639\u0641\u0627\u0633\u064A - everyayah.com';f.appendChild(c)}
-if(document.readyState==='loading')addEventListener('DOMContentLoaded',credit);else credit();
+/* credit line removed on the German course (Quran recitation credit is not for this course) */
 var rp='/';try{rp=new URL(base+'../',location.href).pathname}catch(e){}
 if(p!==rp&&p!==rp+'index.html')return;
 var EV=['pointerdown','touchstart','keydown','click'];
@@ -1004,7 +1004,7 @@ setInterval(function(){try{if(document.visibilityState==='hidden')return;if(busy
     var l = document.createElement('link');
     l.id = 'ui-v10-css';
     l.rel = 'stylesheet';
-    l.href = B + 'ui.css?v=16';
+    l.href = B + 'ui.css?v=17';
     document.head.appendChild(l);
   }
 
@@ -1234,7 +1234,7 @@ setInterval(function(){try{if(document.visibilityState==='hidden')return;if(busy
     var l = document.createElement('link');
     l.id = 'ui-v11-css';
     l.rel = 'stylesheet';
-    l.href = B + 'ui.css?v=16';
+    l.href = B + 'ui.css?v=17';
     document.head.appendChild(l);
   }
 
@@ -1426,7 +1426,22 @@ var st=document.createElement('style'); st.textContent='.bi-dup{display:none!imp
 
 ;if(/\/lessons\//.test(location.pathname)){(function(){function ready(){var r=document.getElementById('plrail'),S=window.STEPS;if(!r||!S||document.getElementById('azg'))return false;
 var d=document.createElement('details');d.id='azg';d.open=false;var n=S.filter(function(x){return x.t!=='end'}).length;d.innerHTML='<summary>🔢 روح لأي كارت أو سؤال ('+n+')</summary><div class="azs"></div>';var g=d.querySelector('.azs');
-S.forEach(function(x,i){if(x.t==='end')return;var b=document.createElement('button');b.type='button';b.textContent=i+1;b.dataset.i=i;if(x.t==='mc'||x.t==='tf')b.className='q';else if(x.t==='section')b.className='sec';b.onclick=function(){location.hash='#s='+i;location.reload()};g.appendChild(b)});
+S.forEach(function(x,i){if(x.t==='end')return;var b=document.createElement('button');b.type='button';b.textContent=i+1;b.dataset.i=i;b.setAttribute('aria-label','\u0643\u0627\u0631\u062A '+(i+1));if(x.t==='mc'||x.t==='tf')b.className='q';else if(x.t==='section')b.className='sec';b.onclick=function(){location.hash='#s='+i;location.reload()};g.appendChild(b)});
 r.parentNode.insertBefore(d,r);return true}
 function cur(){var m=document.querySelector('#plmeta .pm-n');var P=window.__parts||[[0,(window.STEPS||[]).length]];if(!m)return;var x=(m.textContent.match(/(\d+)\s+\S+\s+(\d+)/)||[]);if(!x[1])return;var X=+x[1],N=+x[2],st=0;for(var k=0;k<P.length;k++){var _sg=(window.STEPS||[]).slice(P[k][0],P[k][1]);var _n2=_sg.filter(function(x){return x.t!=='end'}).length;if(P[k][1]-P[k][0]===N||_n2===N){st=P[k][0];break}}var i=st+X-1;var a=document.querySelector('#azg .cur');if(a&&+a.dataset.i===i)return;if(a)a.classList.remove('cur');var b=document.querySelector('#azg button[data-i="'+i+'"]');if(b){b.classList.add('cur');var c=b.parentNode;c.scrollLeft=b.offsetLeft-c.clientWidth/2}}
 var t=setInterval(function(){ready();cur()},300)})();}
+
+/* German special-character row (ä ö ü ß) above every typed input / recall box */
+(function(){try{
+var CH=['ä','ö','ü','ß','Ä','Ö','Ü'];
+function row(t){var d=document.createElement('div');d.className='de-chars';d.setAttribute('dir','ltr');d.setAttribute('role','group');d.setAttribute('aria-label','حروف ألمانية خاصة');
+d.setAttribute('style','display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px;justify-content:flex-start');
+CH.forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c;b.setAttribute('aria-label','اكتب '+c);b.lang='de';
+b.setAttribute('style','min-width:44px;min-height:44px;padding:0 10px;border-radius:12px;border:2px solid #d3dcef;background:#fff;color:#1a243b;font:800 20px/1 inherit;font-family:inherit;cursor:pointer;touch-action:manipulation');
+b.addEventListener('pointerdown',function(e){e.preventDefault()});
+b.addEventListener('click',function(e){e.preventDefault();try{var s=t.selectionStart,en=t.selectionEnd;if(typeof s!=='number'){s=en=t.value.length}if(t.readOnly||t.disabled)return;t.focus();t.setRangeText(c,s,en,'end');t.dispatchEvent(new Event('input',{bubbles:true}))}catch(x){t.value+=c;t.dispatchEvent(new Event('input',{bubbles:true}))}});
+d.appendChild(b)});return d}
+function scan(){try{[].forEach.call(document.querySelectorAll('#qtype,#plrw,#plw'),function(t){var p=t.previousElementSibling;if(p&&p.classList&&p.classList.contains('de-chars'))return;if(t.readOnly)return;t.parentNode.insertBefore(row(t),t)})}catch(e){}}
+function go(){scan();new MutationObserver(scan).observe(document.body,{childList:true,subtree:true})}
+if(document.body)go();else addEventListener('DOMContentLoaded',go);
+}catch(e){}})();
