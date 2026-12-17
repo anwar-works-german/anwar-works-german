@@ -45,7 +45,7 @@ function a11y(){ try{bidiFix()}catch(e){}
 }
 
 function bidiFix(){
-  const T="[A-Za-z0-9'\u2019\\-\\.\\/]*", RUN=new RegExp("[A-Za-z]"+T+"(?:\\s+[A-Za-z0-9]"+T+")*(?:\\s*[\u060c,]\\s*[A-Za-z]"+T+"(?:\\s+[A-Za-z0-9]"+T+")*)*","g");
+  const T="[A-Za-zÄÖÜäöüß0-9'\u2019\\-\\.\\/]*", RUN=new RegExp("[A-Za-zÄÖÜäöüß]"+T+"(?:\\s+[A-Za-zÄÖÜäöüß0-9]"+T+")*(?:\\s*[\u060c,]\\s*[A-Za-zÄÖÜäöüß]"+T+"(?:\\s+[A-Za-zÄÖÜäöüß0-9]"+T+")*)*","g");
   const root=document.querySelector('main')||document.body; if(!root) return;
   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{ const p=n.parentElement; if(!p||!/[A-Za-z]/.test(n.nodeValue)||!/[\u0600-\u06FF]/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT; if(p.closest('script,style,textarea,input,#player,.en,bdi,[dir=ltr],[lang=en],code,pre')) return NodeFilter.FILTER_REJECT; return NodeFilter.FILTER_ACCEPT; }});
   const L=[]; while(w.nextNode()) L.push(w.currentNode);
@@ -392,7 +392,7 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',function(
     while ((n = walker.nextNode())) nodes.push(n);
     nodes.forEach(function (node) {
       var t = node.nodeValue, out = '', last = 0, m;
-      var re = /\(([A-Za-z][^()]{0,60})\)|([A-Za-z][A-Za-z0-9'\u2019\-]*(?:[ ,&\/\-]+[A-Za-z0-9'\u2019\-]+)*)/g;
+      var re = /\(([A-Za-zÄÖÜäöüß][^()]{0,60})\)|([A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß0-9'\u2019\-]*(?:[ ,&\/\-]+[A-Za-zÄÖÜäöüß0-9'\u2019\-]+)*)/g;
       while ((m = re.exec(t))) {
         out += esc(t.slice(last, m.index));
         if (m[1] !== undefined) out += '<bdi class="nowrap">(' + esc(m[1]) + ')</bdi>';
@@ -1025,7 +1025,7 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',function(
 
   /* Arabic rows carry English terms; keep each Latin run in one piece so a
      line break never splits "(1 MB)" or "MP3" in the middle */
-  var LTRRE = /\([^()]*[A-Za-z0-9][^()]*\)|[A-Za-z0-9][A-Za-z0-9 .:\/+\-'&]*[A-Za-z0-9]|[A-Za-z0-9]/g;
+  var LTRRE = /\([^()]*[A-Za-zÄÖÜäöüß0-9][^()]*\)|[A-Za-zÄÖÜäöüß0-9][A-Za-zÄÖÜäöüß0-9 .:\/+\-'&]*[A-Za-zÄÖÜäöüß0-9]|[A-Za-zÄÖÜäöüß0-9]/g;
   var LTRSEL = '.rl-t,.card .sub,.media-card .d,.node-label small,.sr-it small';
 
   function ltrRun(el) {
