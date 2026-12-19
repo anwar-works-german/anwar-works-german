@@ -1389,3 +1389,31 @@ if(document.body)go();else addEventListener('DOMContentLoaded',go);
 
 /*pmig*/ (function(){ try{ var PM={"m02b": ["m02b-p1", "m02b-p2"], "m02c": ["m02c-p1", "m02c-p2"], "m02d": ["m02d-p1", "m02d-p2"], "m03": ["m03-p1", "m03-p2"], "m04": ["m04-p1", "m04-p2"], "m05": ["m05-p1", "m05-p2"], "m07": ["m07-p1", "m07-p2"], "m08": ["m08-p1", "m08-p2"], "m09": ["m09-p1", "m09-p2"], "m10": ["m10-p1", "m10-p2"], "m10b": ["m10b-p1", "m10b-p2"], "m11": ["m11-p1", "m11-p2"], "m11b": ["m11b-p1", "m11b-p2"], "m12": ["m12-p1", "m12-p2"], "m13": ["m13-p1", "m13-p2"], "m14": ["m14-p1", "m14-p2"], "m14b": ["m14b-p1", "m14b-p2"], "m15": ["m15-p1", "m15-p2"], "m15b": ["m15b-p1", "m15b-p2"], "m17": ["m17-p1", "m17-p2"], "m18": ["m18-p1", "m18-p2"], "m18b": ["m18b-p1", "m18b-p2"], "m19": ["m19-p1", "m19-p2"], "m20": ["m20-p1", "m20-p2"], "m21": ["m21-p1", "m21-p2"], "m21b": ["m21b-p1", "m21b-p2"], "m21c": ["m21c-p1", "m21c-p2"], "m21d": ["m21d-p1", "m21d-p2"], "m21e": ["m21e-p1", "m21e-p2"], "m26": ["m26-p1", "m26-p2"], "m26b": ["m26b-p1", "m26b-p2"], "m27": ["m27-p1", "m27-p2"], "m27b": ["m27b-p1", "m27b-p2"], "m27c": ["m27c-p1", "m27c-p2"], "m28": ["m28-p1", "m28-p2"], "m28b": ["m28b-p1", "m28b-p2"], "m29": ["m29-p1", "m29-p2"], "m29b": ["m29b-p1", "m29b-p2"], "m30": ["m30-p1", "m30-p2"], "m02": ["m02-p1", "m02-p2"], "m06": ["m06-p1", "m06-p2"], "m16": ["m16-p1", "m16-p2", "m16-p3"]}; var s=state(); if(s.pmig7) return; Object.keys(PM).forEach(function(o){ if(s.done&&s.done[o]){ PM[o].forEach(function(p){ if(!s.done[p]) s.done[p]=s.done[o] }) } }); s.pmig7=1; localStorage.setItem(LS_KEY,JSON.stringify(s)); }catch(e){} })();
 /*floor13*/ (function(){ var busy=0; function fl(){ try{ var els=document.body.querySelectorAll('*'); for(var i=0;i<els.length;i++){ var e=els[i]; if(e.tagName==='SCRIPT'||e.tagName==='STYLE'||e.tagName==='svg'||e.closest&&e.closest('svg')) continue; var has=false; for(var n=e.firstChild;n;n=n.nextSibling){ if(n.nodeType===3&&n.textContent.trim()){has=true;break} } if(!has) continue; var f=parseFloat(getComputedStyle(e).fontSize); if(f>0&&f<13) e.style.setProperty('font-size','13px','important'); } }catch(x){} busy=0 } function sch(){ if(busy) return; busy=1; setTimeout(fl,400) } function init(){ fl(); setTimeout(fl,1200); try{ new MutationObserver(sch).observe(document.body,{childList:true,subtree:true}) }catch(x){} } if(document.readyState!=='loading') init(); else document.addEventListener('DOMContentLoaded',init); })();
+/* offline download guard: a download that dies mid-way leaves files in the offline cache with no record, and nothing ever removed them. This finds them on the next page load. While a download runs it holds a Web Lock named for its lesson; the browser drops that lock when the page dies, so a lock that is free proves no download is running for that lesson. */
+window.OFFLINE=(function(){
+  const PEND='__pending__/',GRACE=300000;
+  function root(){ const p=location.pathname.split('/'); return (p.length>2&&p[1]&&p[1].indexOf('.')<0)?'/'+p[1]+'/':'/' }
+  const key=id=>root()+PEND+encodeURIComponent(id);
+  const lname=id=>'offline-dl-'+id;
+  async function open(cn){ try{ return await caches.open(cn) }catch(e){ return null } }
+  async function begin(c,id,keys){ try{ await c.put(key(id),new Response(JSON.stringify({k:keys,t:Date.now()}),{headers:{'content-type':'application/json'}})) }catch(e){} }
+  async function end(c,id){ try{ await c.delete(key(id)) }catch(e){} }
+  async function clean(c,keys){ for(const u of keys||[]){ try{ await c.delete(u) }catch(e){} } }
+  function free(id){ if(!navigator.locks) return Promise.resolve(null);
+    return new Promise(r=>navigator.locks.request(lname(id),{ifAvailable:true},l=>r(!!l))); }
+  async function lock(id,fn){ if(!navigator.locks){ await fn(); return true }
+    let ran=false;
+    await navigator.locks.request(lname(id),{ifAvailable:true},async l=>{ if(!l) return; ran=true; await fn(); });
+    return ran; }
+  async function sweep(cn){ const c=await open(cn); if(!c) return []; const out=[];
+    let ks=[]; try{ ks=await c.keys() }catch(e){ return out }
+    for(const req of ks){ const p=new URL(req.url).pathname; const i=p.indexOf('/'+PEND); if(i<0) continue;
+      const id=decodeURIComponent(p.slice(i+PEND.length+1));
+      let j=null; try{ j=await (await c.match(req)).json() }catch(e){}
+      const f=await free(id);
+      const dead=f===null?(!j||Date.now()-(j.t||0)>GRACE):f;
+      if(!dead) continue;
+      await clean(c,j&&j.k); await end(c,id); out.push(id); }
+    return out; }
+  return {root,key,open,begin,end,clean,lock,sweep};
+})();
